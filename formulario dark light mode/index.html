@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <title>login light/Dark mode - Modelo Larrissa kith</title>
+</head>
+
+<body>
+    <!-- Container principal que centraliza e envolve todo o conteúdo da página -->
+    <main id="container">
+        <form id="login_form">
+            <!-- Cabeçalho do formulário: contém o título "Login" e o ícone para trocar o tema (Lua) -->
+            <div id="form_header">
+                <h1>Login</h1>
+                <i id="mode_icon" class="fa-solid fa-moon"></i>
+            </div>
+            <!-- Seção contendo os links/ícones para login com redes sociais -->
+            <div id="social_media">
+                <a href="#">
+                    <img src="/assets/img/facebook.png" alt="facebook_logo">
+                </a>
+
+                <a href="#">
+                    <img src="/assets/img/google.png" alt="google_logo">
+                </a>
+
+                <a href="#">
+                    <img src="/assets/img/github.png" alt="github_logo">
+                </a>
+
+            </div>
+
+            <!-- Container que agrupa todos os campos de entrada (inputs) do formulário -->
+            <div id="inputs">
+                <!-- Bloco individual para o campo "Nome" -->
+                <div class="input-box">
+                    <label for="name ">name</label>
+                    <!-- Wrapper interno para alinhar o ícone de pessoa junto com o input de texto -->
+                    <div class="input-box">
+                        <i class="fa-solid fa-person"></i>
+                        <input type="text" id="name" name="name">
+                    </div>
+                </div>
+
+                <!-- Bloco individual para o campo "Email" -->
+                <div class="input-box">
+                    <label for="email">email</label>
+                    <!-- Wrapper interno para alinhar o ícone de envelope junto com o input de email -->
+                    <div class="input- field">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="text" id="email" name="email">
+                    </div>
+                </div>
+
+                <!-- Bloco individual para o campo "Senha" -->
+                <div class="input-box">
+                    <label for="password">password</label>
+                    <!-- Wrapper interno para alinhar o ícone de chave junto com o input de senha -->
+                    <div class="input- field">
+                        <i class="fa-solid fa-key"></i>
+                        <input type="password" id="password" name="password">
+                    </div>
+                    <!-- Área específica para o link de recuperação de senha -->
+                    <div id="forgot_password">
+                        <a href="#">Esqueceu sua senha?</a>
+
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="login_button">Login</button>
+
+        </form>
+    </main>
+    <script type="text/javascript" src="/assets/js/script.js"></script>
+</body>
+
+</html>

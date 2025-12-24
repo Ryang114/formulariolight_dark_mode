@@ -1,0 +1,203 @@
+/* Importa a fonte 'Poppins' do Google Fonts para ser usada no projeto */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400&display=swap');
+
+/* Define variáveis de cores (CSS Variables) na raiz para serem reutilizadas em todo o código */
+:root {
+    --color-light-50: #f8fafc;
+    --color-dark-100: #797984;
+    --color-dark-500: #312d37;
+    --color-dark-900: #000000;
+    --color-purple-50: #7c3aed;
+    --color-purple-100: #a855f7;
+    --color-purple-200: #bf46ef;
+    --color-gradient: linear-gradient(90deg, var(--color-purple-50), var(--color-purple-100), var(--color-purple-200));
+}
+
+/* Seletor universal (*): Remove margens e preenchimentos padrão de todos os elementos e define a fonte padrão */
+* {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Container principal que ocupa toda a altura da tela (100vh) e centraliza o formulário */
+#container {
+    height: 100vh;
+    width: 100%;
+    background: var(--color-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Estilização do cartão do formulário (fundo branco, sombra, bordas arredondadas) */
+#login_form {
+    background-color: var(--color-light-50);
+    display: flex;
+    flex-direction: column;
+    padding: 30px 40px;
+    border-radius: 8px;
+    gap: 30px;
+    box-shadow: 5px 5px 8px rgba(0, 0, 0, 0.336);
+    height: fit-content;
+    width: 400px;
+    animation: dark-to-light 0.3s ease-in-out;
+}
+
+/* Cabeçalho do formulário que alinha o Título "Login" e o ícone da Lua lado a lado */
+#form_header {
+    display: flex;
+    text-align: center;
+    justify-content: space-between;
+}
+
+/* Estilo do título H1 */
+#form_header h1 {
+    font-size: 40px;
+    position: relative;
+}
+
+/* Pseudo-elemento (::before) para criar a linha roxa decorativa abaixo do título "Login" */
+#form_header h1::before {
+    position: absolute;
+    content: '';
+    width: 40px;
+    background-color: var(--color-purple-50);
+    height: 3px;
+    bottom: 10px;
+    border-radius: 5px;
+}
+
+/* Ícone de lua/sol: cursor vira mãozinha ao passar por cima */
+#mode_icon {
+    cursor: pointer;
+    font-size: 20px;
+
+}
+
+/* Container dos ícones de redes sociais, distribui o espaço entre eles */
+#social_media {
+    display: flex;
+    justify-content: space-around;
+}
+
+/* Define o tamanho das imagens (logos) das redes sociais */
+#social_media img {
+    width: 35px;
+}
+
+/* Efeito de zoom (escala) ao passar o mouse sobre as redes sociais */
+#social_media img:hover {
+    transform: scale(1.2);
+}
+
+/* Container que agrupa todos os inputs, organizando-os em coluna */
+#inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Estilo da caixa que envolve o label e o campo de input */
+.input-box {
+    font-size: 14px;
+    color: var(--color-dark-100);
+}
+
+/* Estilização base para a tag <input> (define a linha roxa inferior) */
+input {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 3px;
+    cursor: text;
+    border-bottom: 1px solid var(--color-purple-50);
+}
+
+/* Estilo do ícone (i) dentro do campo de input */
+.input-field i {
+    font-size: 18px;
+    color: var(--color-dark-900);
+}
+
+/* Estilo específico do input de texto dentro da classe .input-field (remove bordas e fundo) */
+.input-field input {
+    border: none;
+    background: transparent;
+    width: 700px;
+    font-size: 18px;
+    padding: 0px 5px;
+}
+
+/* Remove a borda de destaque padrão do navegador quando clica no input */
+.input-field input:focus {
+    outline: none;
+}
+
+/* Estilo do link "Esqueceu sua senha?" */
+#forgot_password a {
+    text-decoration: none;
+    font-size: 14px;
+    color: var(--color-dark-100);
+
+}
+
+/* Muda a cor do link ao passar o mouse */
+#forgot_password a:hover {
+    color: var(--color-purple-50);
+}
+
+/* Estilo do botão de Login (fundo gradiente, texto branco) */
+#login_button {
+    text-decoration: none;
+    background: var(--color-gradient);
+    color: var(--color-light-50);
+    padding: 7px;
+    font-size: 10px;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Aumenta levemente o botão ao passar o mouse */
+#login_button:hover {
+    transform: scale(1.05);
+}
+
+/* Estilos aplicados quando o formulário possui a classe 'dark' (Modo Escuro) */
+#login_form.dark {
+    color: var(--color-light-50);
+    background-color: var(--color-dark-500);
+}
+
+/* Ajusta a cor dos ícones, inputs e labels dentro do modo escuro para ficarem claros */
+#login_form.dark .input-field i,
+#login_form.dark .input-field input,
+#login_form.dark .input-box label {
+    color: var(--color-light-50);
+}
+
+/* Animação suave ao trocar do tema escuro para o claro */
+@keyframes dark-to-light {
+    0% {
+        background-color: var(--color-dark-500);
+    }
+
+    100% {
+        background-color: var(--color-light-50);
+    }
+}
+
+/* Animação suave ao trocar do tema claro para o escuro */
+@keyframes light-to-dark {
+    0% {
+        background-color: var(--color-light-50);
+    }
+
+    100% {
+        background-color: var(--color-dark-500);
+    }
+}
